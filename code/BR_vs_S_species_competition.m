@@ -26,7 +26,7 @@ params.env.l_b = 39;      % depth where the benthic layer begins      [m]
 params.env.D_e = 100;     % eddy diffusion coefficient of epilimnion  [m²·day⁻¹]
 params.env.D_h = 1;       % eddy diffusion coefficient of hypolimnion [m²·day⁻¹]
 params.env.a_0 = 0.2;     % background turbidity                      [m⁻¹]
-params.env.r   = 0.5;     % nutrient recycling rate
+params.env.r   = 0.5;     % nutrient recycling rate (fraction)
 params.env.E   = 0.05;    % sediment interface permeability           [m⁻¹]
 params.env.w_t = 0.5;     % width of thermocline                      [m]
 params.env.N_0 = 50;      % nutrient concentration in the sediment    [mg(P)·m⁻³]
@@ -268,14 +268,14 @@ fig = figure('Position', [100, 100, 1400, 900]);
     % A_BR - growth
     subplot(3, 4, 2);
     plot(profiles.G1, depth, 'LineWidth', 2.5);
-    title('net growth rate of A_{BR} [m⁻¹]');
+    title('net growth rate of A_{BR} [day⁻¹]');
     set(gca, 'YDir','reverse');
     grid on;
     
     % A_BR - fitness gradient
     subplot(3, 4, 3);
     plot(profiles.dG1_dz, depth, 'LineWidth', 2.5);
-    title('fitness gradient of A_{BR} [m⁻²]');
+    title('fitness gradient of A_{BR} [day⁻¹·m⁻¹]');
     set(gca, 'YDir','reverse');
     grid on;
     
@@ -297,14 +297,14 @@ fig = figure('Position', [100, 100, 1400, 900]);
     % A_S - growth
     subplot(3, 4, 6);
     plot(profiles.G2, depth, 'LineWidth', 2.5);
-    title('net growth rate of A_S [m⁻¹]');
+    title('net growth rate of A_S [day⁻¹]');
     set(gca, 'YDir','reverse');
     grid on;
     
     % A_S - fitness gradient
     subplot(3, 4, 7);
     plot(profiles.dG2_dz, depth, 'LineWidth', 2.5);
-    title('fitness gradient of A_S [m⁻²]');
+    title('fitness gradient of A_S [day⁻¹·m⁻¹]');
     set(gca, 'YDir','reverse');
     grid on;
     
